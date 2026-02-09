@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(주)선보 탁송 전자인수 - 최종 v2(1파일)</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#111827; --line:rgba(255,255,255,.10);
+    --text:rgba(255,255,255,.92); --muted:rgba(255,255,255,.70);
+    --blue:#2b5fe0; --blue2:#1e40af; --ok:#22c55e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans KR",sans-serif;}
+  .top{
+    position:sticky;top:0;z-index:10;
+    background:linear-gradient(180deg,var(--blue2),var(--blue));
+    padding:14px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .top .title{font-weight:950;font-size:18px}
+  .top .miniBtn{
+    border:1px solid rgba(255,255,255,.22);
+    background:rgba(0,0,0,.18);
+    color:var(--text);
+    border-radius:999px;
+    padding:8px 12px;
+    font-weight:950;
+    cursor:pointer;
+  }
+
+  .wrap{max-width:1040px;margin:12px auto 40px;padding:0 14px;}
+  .tabs{
+    display:flex;gap:10px;flex-wrap:wrap;
+    padding:12px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.03);
+    border-radius:16px;
+    margin:12px 0;
+  }
+  .tab{
+    padding:10px 14px;border-radius:999px;cursor:pointer;user-select:none;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(0,0,0,.18);
+    color:rgba(255,255,255,.78);
+    font-weight:950;
+  }
+  .tab.on{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#fff;}
+
+  .card{
+    background:linear-gradient(180deg,rgba(17,24,39,.96),rgba(12,18,32,.96));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px;
+    box-shadow:0 18px 60px rgba(0,0,0,.35);
+  }
+  h2{margin:0 0 10px;font-size:20px;font-weight:950}
+  .sub{margin:-2px 0 12px;color:var(--muted);font-weight:850;font-size:13px}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .col{flex:1;min-width:220px}
+
+  .label{font-size:13px;font-weight:950;color:rgba(255,255,255,.86);margin:10px 0 6px}
+  .input{
+    width:100%;padding:12px 12px;border-radius:12px;outline:none;
+    border:1px solid rgba(255,255,255,.12);
+    background:#0b1220;color:#fff;font-weight:850;
+  }
+  textarea.input{min-height:92px;resize:vertical}
+
+  .btnRow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{
+    padding:12px 14px;border:0;border-radius:14px;
+    font-weight:950;cursor:pointer;min-width:160px;color:#fff;
+    background:var(--blue);
+  }
+  .btn.gray{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);color:var(--text);}
+  .btn.danger{background:rgba(255,80,80,.18);border:1px solid rgba(255,80,80,.30);}
+
+  .box{
+    margin-top:12px;padding:12px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.12);
+    background:#0b1220;
+  }
+
+  .inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .callbtn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:10px 12px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.08);
+    color:#fff;text-decoration:none;font-weight:950;
+    white-space:nowrap;
+  }
+
+  /* 연료 */
+  .fuelBar{height:12px;background:#222;border-radius:10px;overflow:hidden;}
+  .fuelFill{height:100%;width:50%;background:var(--ok);transition:.15s;}
+  .fuelText{margin-top:6px;font-size:12px;color:rgba(255,255,255,.80);font-weight:950;}
+
+  /* 키 */
+  .keyRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .keyCount{
+    width:140px;padding:10px 12px;border-radius:12px;outline:none;
+    border:1px solid rgba(255,255,255,.12);
+    background:#0b1220;color:#fff;font-weight:950;
+  }
+  .check{display:flex;align-items:center;gap:10px;font-weight:950}
+  .mini{margin-top:8px;font-size:12px;color:rgba(255,255,255,.65);font-weight:850}
+
+  /* 사진 그리드 */
+  .banner{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(0,0,0,.18);
+    border-radius:14px;
+    padding:10px 12px;
+    margin-bottom:12px;
+    font-weight:950;
+  }
+  .banner small{display:block;color:rgba(255,255,255,.72);font-weight:850;margin-top:4px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  @media (min-width:780px){ .grid{grid-template-columns:repeat(4,1fr);} }
+  .cell{
+    position:relative;height:120px;border-radius:14px;
+    background:#0b1220;border:1px solid rgba(255,255,255,.12);
+    overflow:hidden;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cell .plus{font-size:44px;opacity:.65;font-weight:950;}
+  .cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .tag{
+    position:absolute;left:8px;bottom:8px;z-index:5;
+    background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);
+    padding:4px 8px;border-radius:10px;font-size:12px;font-weight:950;
+  }
+  .badge{
+    position:absolute;top:8px;left:8px;z-index:5;
+    background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);
+    padding:4px 8px;border-radius:999px;font-size:12px;font-weight:950;
+  }
+
+  .wm{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    opacity:.18;pointer-events:none;
+  }
+  .wm svg{width:92%;height:auto}
+
+  /* 모달 */
+  .modal{
+    position:fixed;inset:0;background:rgba(0,0,0,.55);
+    display:none;align-items:flex-end;justify-content:center;z-index:999;
+  }
+  .modal.show{display:flex;}
+  .sheet{
+    width:min(520px,96vw);
+    background:rgba(17,26,43,.98);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:18px;
+    margin:12px;
+    overflow:hidden;
+  }
+  .sheet .sheet-title{
+    padding:12px 14px;font-weight:950;
+    border-bottom:1px solid rgba(255,255,255,.10);
+  }
+  .sheet button{
+    width:100%;padding:14px;border:0;background:transparent;
+    color:rgba(255,255,255,.92);font-weight:950;font-size:15px;
+    cursor:pointer;border-bottom:1px solid rgba(255,255,255,.10);
+  }
+  .sheet button:last-child{border-bottom:0}
+  .sheet button:hover{background:rgba(255,255,255,.06)}
+  .sheet .cancel{color:rgba(255,255,255,.75)}
+
+  .previewRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .previewRow img{width:160px;height:110px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+
+  pre{white-space:pre-wrap;word-break:break-word;margin:0;color:rgba(255,255,255,.90);font-weight:850;line-height:1.55;}
+
+  .page{display:none}
+  .page.show{display:block}
+</style>
+</head>
+
+<body>
+  <div class="top">
+    <div class="title">(주)선보 탁송 전자인수 (최종 v2)</div>
+    <button class="miniBtn" id="resetBtn">전체초기화</button>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs">
+      <div class="tab on" data-p="basic">상황실입력</div>
+      <div class="tab" data-p="depart">출발정보</div>
+      <div class="tab" data-p="departPhotos">출발사진(12)</div>
+      <div class="tab" data-p="arrive">도착정보</div>
+      <div class="tab" data-p="arrivePhotos">도착사진(12)</div>
+      <div class="tab" data-p="receipt">인수증/주유</div>
+      <div class="tab" data-p="done">완료</div>
+    </div>
+
+    <!-- 상황실 입력 -->
+    <div class="card page show" id="p-basic">
+      <h2>상황실 입력</h2>
+      <div class="sub">필수: 발주사 / 차량번호 / 배정기사(이름+전화) / 출발지+전화 / 도착지+전화</div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">발주사 *</div>
+          <input class="input" id="client" placeholder="예: 하나캐피탈">
+        </div>
+        <div class="col">
+          <div class="label">차종</div>
+          <input class="input" id="model" value="GENESIS 제네시스">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">차량번호 *</div>
+          <input class="input" id="carno" placeholder="예: 12가3456">
+        </div>
+        <div class="col">
+          <div class="label">배정 기사 이름 *</div>
+          <input class="input" id="driver" placeholder="예: 홍길동">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">배정 기사 전화번호 *</div>
+          <div class="inline">
+            <input class="input" id="driverPhone" placeholder="예: 01011112222" inputmode="numeric" style="flex:1;min-width:220px;">
+            <a class="callbtn" id="callDriver" href="tel:">전화</a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="label">담당자(선택)</div>
+          <input class="input" id="mgr" placeholder="예: 김OO">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">출발지 *</div>
+          <input class="input" id="from" placeholder="예: 평택">
+        </div>
+        <div class="col">
+          <div class="label">출발지 전화번호 *</div>
+          <div class="inline">
+            <input class="input" id="fromPhone" placeholder="예: 01033334444" inputmode="numeric" style="flex:1;min-width:220px;">
+            <a class="callbtn" id="callFrom" href="tel:">전화</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">도착지 *</div>
+          <input class="input" id="to" placeholder="예: 서울">
+        </div>
+        <div class="col">
+          <div class="label">도착지 전화번호 *</div>
+          <div class="inline">
+            <input class="input" id="toPhone" placeholder="예: 01055556666" inputmode="numeric" style="flex:1;min-width:220px;">
+            <a class="callbtn" id="callTo" href="tel:">전화</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="btnRow">
+        <button class="btn gray" data-go="basic">현재페이지</button>
+        <button class="btn" id="goDepart">다음(출발정보)</button>
+      </div>
+    </div>
+
+    <!-- 출발정보 -->
+    <div class="card page" id="p-depart">
+      <h2>출발정보</h2>
+      <div class="sub">필수: 출발시간 / 출발키로 / 도착예정시간 / 연료 / 차량키개수 / 키수령체크</div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">출발시간 *</div>
+          <input class="input" id="departAt" type="datetime-local">
+        </div>
+        <div class="col">
+          <div class="label">출발 키로수(km) *</div>
+          <input class="input" id="departOdo" placeholder="예: 85499" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">도착예정시간 *</div>
+          <input class="input" id="arrivePlan" type="datetime-local">
+        </div>
+        <div class="col">
+          <div class="label">출발 메모(선택)</div>
+          <input class="input" id="departMemo" placeholder="예: 경고등/파손/특이사항">
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label" style="margin-top:0;">연료량(출발) *</div>
+        <div class="fuelBar"><div id="fuelDepartFill" class="fuelFill"></div></div>
+        <input id="fuelDepartRange" type="range" min="0" max="100" value="50" style="width:100%;margin-top:10px;">
+        <div id="fuelDepartText" class="fuelText">연료량 50%</div>
+
+        <div class="keyRow">
+          <div class="inline">
+            <span style="font-weight:950;opacity:.9;">차량 키 개수 *</span>
+            <input class="keyCount" id="keyCount" type="number" min="0" step="1" placeholder="예: 1">
+          </div>
+          <div class="check">
+            <input type="checkbox" id="keyOk">
+            <label for="keyOk">차량 키 수령 확인 *</label>
+          </div>
+        </div>
+        <div class="mini">※ 키 개수 입력 + 키 수령 확인 체크 둘 다 필수</div>
+      </div>
+
+      <div class="btnRow">
+        <button class="btn gray" data-go="basic">이전(상황실)</button>
+        <button class="btn" id="goDepartPhotos">다음(출발사진)</button>
+      </div>
+    </div>
+
+    <!-- 출발사진 -->
+    <div class="card page" id="p-departPhotos">
+      <div class="banner">
+        <div>
+          출발사진 촬영 (12장)
+          <small id="departBanner">-</small>
+        </div>
+        <div>사진칸 클릭 → 카메라/갤러리/취소</div>
+      </div>
+
+      <div class="grid" id="departGrid"></div>
+
+      <div class="btnRow">
+        <button class="btn gray" data-go="depart">이전(출발정보)</button>
+        <button class="btn" id="goArrive">다음(도착정보)</button>
+      </div>
+    </div>
+
+    <!-- 도착정보 -->
+    <div class="card page" id="p-arrive">
+      <h2>도착정보</h2>
+      <div class="sub">필수: 도착시간 / 도착키로 / 연료(도착)</div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">도착시간 *</div>
+          <input class="input" id="arriveAt" type="datetime-local">
+        </div>
+        <div class="col">
+          <div class="label">도착 키로수(km) *</div>
+          <input class="input" id="arriveOdo" placeholder="예: 85540" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">도착 메모(선택)</div>
+          <input class="input" id="arriveMemo" placeholder="예: 파손/연료/특이사항">
+        </div>
+        <div class="col">
+          <div class="label">전화(출발지/도착지/기사)</div>
+          <div class="inline">
+            <a class="callbtn" id="callFrom2" href="tel:">출발지 전화</a>
+            <a class="callbtn" id="callTo2" href="tel:">도착지 전화</a>
+            <a class="callbtn" id="callDriver2" href="tel:">기사 전화</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label" style="margin-top:0;">연료량(도착) *</div>
+        <div class="fuelBar"><div id="fuelArriveFill" class="fuelFill"></div></div>
+        <input id="fuelArriveRange" type="range" min="0" max="100" value="50" style="width:100%;margin-top:10px;">
+        <div id="fuelArriveText" class="fuelText">연료량 50%</div>
+      </div>
+
+      <div class="btnRow">
+        <button class="btn gray" data-go="departPhotos">이전(출발사진)</button>
+        <button class="btn" id="goArrivePhotos">다음(도착사진)</button>
+      </div>
+    </div>
+
+    <!-- 도착사진 -->
+    <div class="card page" id="p-arrivePhotos">
+      <div class="banner">
+        <div>
+          도착사진 촬영 (12장)
+          <small id="arriveBanner">-</small>
+        </div>
+        <div>사진칸 클릭 → 카메라/갤러리/취소</div>
+      </div>
+
+      <div class="grid" id="arriveGrid"></div>
+
+      <div class="btnRow">
+        <button class="btn gray" data-go="arrive">이전(도착정보)</button>
+        <button class="btn" id="goReceipt">다음(인수증/주유)</button>
+      </div>
+    </div>
+
+    <!-- 인수증/주유 -->
+    <div class="card page" id="p-receipt">
+      <h2>인수증 / 주유사진</h2>
+      <div class="sub">필수: 인수자 성명/연락처/인수증 사진. 주유사진은 선택.</div>
+
+      <div class="row">
+        <div class="col">
+          <div class="label">인수자 성명 *</div>
+          <input class="input" id="receiverName" placeholder="예: 김OO">
+        </div>
+        <div class="col">
+          <div class="label">인수자 연락처 *</div>
+          <div class="inline">
+            <input class="input" id="receiverPhone" placeholder="예: 01098765432" inputmode="numeric" style="flex:1;min-width:220px;">
+            <a class="callbtn" id="callReceiver" href="tel:">전화</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label" style="margin-top:0;">인수증 사진(필수) *</div>
+        <input class="input" id="receiptFile" type="file" accept="image/*" capture="environment">
+        <div class="previewRow" id="receiptPreview"></div>
+      </div>
+
+      <div class="box">
+        <div class="label" style="margin-top:0;">주유 사진(선택)</div>
+        <input class="input" id="fuelFile" type="file" accept="image/*" capture="environment">
+        <div class="previewRow" id="fuelPreview"></div>
+      </div>
+
+      <div class="label">최종 메모(선택)</div>
+      <textarea class="input" id="finalMemo" placeholder="추가 전달 사항"></textarea>
+
+      <div class="btnRow">
+        <button class="btn gray" data-go="arrivePhotos">이전(도착사진)</button>
+        <button class="btn" id="finishBtn">완료(최종)</button>
+      </div>
+    </div>
+
+    <!-- 완료 -->
+    <div class="card page" id="p-done">
+      <h2>완료</h2>
+      <div class="sub">입력 요약(상황실 재확인용)</div>
+      <div class="box"><pre id="summary">-</pre></div>
+
+      <div class="btnRow">
+        <button class="btn gray" data-go="basic">처음으로(상황실)</button>
+        <button class="btn danger" id="clearAllBtn">전체삭제(새 작업)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사진 선택 모달 -->
+  <div class="modal" id="modal">
+    <div class="sheet">
+      <div class="sheet-title" id="modalTitle">사진 추가</div>
+      <button id="pickCamera">카메라</button>
+      <button id="pickGallery">갤러리</button>
+      <button class="cancel" id="pickCancel">취소</button>
+    </div>
+  </div>
+
+  <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fileGallery" accept="image/*" hidden>
+
+<script>
+const LABELS_12 = [
+  "앞휀더 좌측","전방","앞휀더 우측",
+  "좌측 전면","계기판","우측 전면",
+  "좌측 후면","내부","우측 후면",
+  "뒤휀더 좌측","후방","뒤휀더 우측"
+];
+const KEY = "sunbo_final_onefile_v2";
+
+const state = {
+  basic:{
+    client:"", model:"GENESIS 제네시스", carno:"",
+    driver:"", driverPhone:"",
+    mgr:"",
+    from:"", fromPhone:"",
+    to:"", toPhone:""
+  },
+  depart:{at:"", odo:"", arrivePlan:"", memo:"", fuel:50, keyCount:"", keyOk:false},
+  arrive:{at:"", odo:"", memo:"", fuel:50},
+  departPhotos:Array(12).fill(null),
+  arrivePhotos:Array(12).fill(null),
+  receipt:{name:"", phone:"", receiptImg:null, fuelImg:null, finalMemo:""}
+};
+
+const $ = (id)=>document.getElementById(id);
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw) Object.assign(state, JSON.parse(raw)); }catch(e){}
+}
+
+function show(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
+  $("p-"+page).classList.add("show");
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.dataset.p===page));
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+function digitsOnly(s){ return (s||"").toString().replace(/[^0-9]/g,""); }
+function must(cond, msg){ if(!cond){ alert(msg); throw new Error(msg); } }
+
+function genesisSVG(){
+  return `
+  <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="rgba(255,255,255,.95)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M120 320 C180 210, 250 170, 360 160 L560 160 C670 170, 740 210, 800 320" />
+      <path d="M95 320 L120 320 L820 320 L845 320" />
+      <path d="M160 320 C165 250, 190 210, 240 195" />
+      <path d="M740 320 C735 250, 710 210, 660 195" />
+      <circle cx="260" cy="360" r="55" />
+      <circle cx="660" cy="360" r="55" />
+      <path d="M330 200 L410 200" />
+      <path d="M490 200 L570 200" />
+    </g>
+  </svg>`;
+}
+
+/* 전화 링크 업데이트 */
+function updateTel(){
+  const d = digitsOnly(state.basic.driverPhone);
+  const fp = digitsOnly(state.basic.fromPhone);
+  const tp = digitsOnly(state.basic.toPhone);
+  $("callDriver").href = d ? `tel:${d}` : "tel:";
+  $("callDriver2").href = d ? `tel:${d}` : "tel:";
+  $("callFrom").href = fp ? `tel:${fp}` : "tel:";
+  $("callFrom2").href = fp ? `tel:${fp}` : "tel:";
+  $("callTo").href = tp ? `tel:${tp}` : "tel:";
+  $("callTo2").href = tp ? `tel:${tp}` : "tel:";
+  const rp = digitsOnly(state.receipt.phone);
+  $("callReceiver").href = rp ? `tel:${rp}` : "tel:";
+}
+
+/* 연료 */
+function setFuel(which, v){
+  v = Number(v);
+  if(which==="depart"){
+    state.depart.fuel = v;
+    $("fuelDepartFill").style.width = v+"%";
+    $("fuelDepartText").innerText = "연료량 " + v + "%";
+  }else{
+    state.arrive.fuel = v;
+    $("fuelArriveFill").style.width = v+"%";
+    $("fuelArriveText").innerText = "연료량 " + v + "%";
+  }
+  save();
+  updateBanners();
+}
+
+/* 배너 */
+function updateBanners(){
+  $("departBanner").textContent =
+    `출발시간: ${state.depart.at || "-"} / 출발키로: ${state.depart.odo || "-"} km / 연료: ${state.depart.fuel}% / 키: ${state.depart.keyCount || "-"}개`;
+  $("arriveBanner").textContent =
+    `도착시간: ${state.arrive.at || "-"} / 도착키로: ${state.arrive.odo || "-"} km / 연료: ${state.arrive.fuel}%`;
+}
+
+/* 그리드 */
+function renderGrid(kind){
+  const grid = kind==="depart" ? $("departGrid") : $("arriveGrid");
+  const arr = kind==="depart" ? state.departPhotos : state.arrivePhotos;
+  grid.innerHTML = "";
+  LABELS_12.forEach((name,i)=>{
+    const cell = document.createElement("div");
+    cell.className = "cell";
+
+    const wm = document.createElement("div");
+    wm.className = "wm";
+    wm.innerHTML = genesisSVG();
+    cell.appendChild(wm);
+
+    if(arr[i]){
+      const img = document.createElement("img");
+      img.src = arr[i];
+      cell.appendChild(img);
+      const b = document.createElement("div");
+      b.className = "badge";
+      b.textContent = "완료";
+      cell.appendChild(b);
+    }else{
+      const plus = document.createElement("div");
+      plus.className = "plus";
+      plus.textContent = "+";
+      cell.appendChild(plus);
+      const b = document.createElement("div");
+      b.className = "badge";
+      b.textContent = "촬영";
+      cell.appendChild(b);
+    }
+
+    const tag = document.createElement("div");
+    tag.className = "tag";
+    tag.textContent = name;
+    cell.appendChild(tag);
+
+    cell.addEventListener("click", ()=>openPicker(kind,i));
+    grid.appendChild(cell);
+  });
+}
+
+/* 사진 선택 모달 */
+const modal = $("modal");
+const fileCamera = $("fileCamera");
+const fileGallery = $("fileGallery");
+let pick = {kind:null, index:null};
+
+function openPicker(kind, index){
+  pick.kind = kind; pick.index = index;
+  $("modalTitle").textContent = (kind==="depart"?"출발":"도착")+" - "+LABELS_12[index];
+  modal.classList.add("show");
+}
+function closePicker(){ modal.classList.remove("show"); }
+$("pickCancel").onclick = closePicker;
+modal.addEventListener("click",(e)=>{ if(e.target===modal) closePicker(); });
+$("pickCamera").onclick = ()=>{ closePicker(); fileCamera.value=""; fileCamera.click(); };
+$("pickGallery").onclick = ()=>{ closePicker(); fileGallery.value=""; fileGallery.click(); };
+
+function fileToDataURL(file){
+  return new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onload = ()=>res(String(r.result));
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+async function handlePick(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const url = await fileToDataURL(f);
+  if(pick.kind==="depart"){
+    state.departPhotos[pick.index] = url;
+    save(); renderGrid("depart");
+  }else{
+    state.arrivePhotos[pick.index] = url;
+    save(); renderGrid("arrive");
+  }
+}
+fileCamera.addEventListener("change", ()=>handlePick(fileCamera));
+fileGallery.addEventListener("change", ()=>handlePick(fileGallery));
+
+/* 인수증/주유 */
+$("receiptFile").addEventListener("change", async (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  state.receipt.receiptImg = await fileToDataURL(f);
+  $("receiptPreview").innerHTML = `<img src="${state.receipt.receiptImg}">`;
+  save();
+});
+$("fuelFile").addEventListener("change", async (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  state.receipt.fuelImg = await fileToDataURL(f);
+  $("fuelPreview").innerHTML = `<img src="${state.receipt.fuelImg}">`;
+  save();
+});
+
+/* 바인딩 */
+function bind(id, obj, key){
+  $(id).addEventListener("input",(e)=>{
+    obj[key] = e.target.value;
+    save(); updateTel(); updateBanners();
+  });
+}
+bind("client", state.basic, "client");
+bind("model", state.basic, "model");
+bind("carno", state.basic, "carno");
+bind("driver", state.basic, "driver");
+bind("driverPhone", state.basic, "driverPhone");
+bind("mgr", state.basic, "mgr");
+bind("from", state.basic, "from");
+bind("fromPhone", state.basic, "fromPhone");
+bind("to", state.basic, "to");
+bind("toPhone", state.basic, "toPhone");
+
+$("departAt").addEventListener("input",(e)=>{ state.depart.at = e.target.value; save(); updateBanners(); });
+$("departOdo").addEventListener("input",(e)=>{ state.depart.odo = e.target.value; save(); updateBanners(); });
+$("arrivePlan").addEventListener("input",(e)=>{ state.depart.arrivePlan = e.target.value; save(); });
+$("departMemo").addEventListener("input",(e)=>{ state.depart.memo = e.target.value; save(); });
+
+$("keyCount").addEventListener("input",(e)=>{ state.depart.keyCount = e.target.value; save(); updateBanners(); });
+$("keyOk").addEventListener("change",(e)=>{ state.depart.keyOk = e.target.checked; save(); });
+
+$("arriveAt").addEventListener("input",(e)=>{ state.arrive.at = e.target.value; save(); updateBanners(); });
+$("arriveOdo").addEventListener("input",(e)=>{ state.arrive.odo = e.target.value; save(); updateBanners(); });
+$("arriveMemo").addEventListener("input",(e)=>{ state.arrive.memo = e.target.value; save(); });
+
+$("receiverName").addEventListener("input",(e)=>{ state.receipt.name = e.target.value; save(); });
+$("receiverPhone").addEventListener("input",(e)=>{ state.receipt.phone = e.target.value; save(); updateTel(); });
+$("finalMemo").addEventListener("input",(e)=>{ state.receipt.finalMemo = e.target.value; save(); });
+
+$("fuelDepartRange").addEventListener("input",(e)=>setFuel("depart", e.target.value));
+$("fuelArriveRange").addEventListener("input",(e)=>setFuel("arrive", e.target.value));
+
+/* 탭/이동 */
+document.querySelectorAll(".tab").forEach(t=> t.addEventListener("click", ()=>show(t.dataset.p)));
+document.querySelectorAll("[data-go]").forEach(b=> b.addEventListener("click", ()=>show(b.dataset.go)));
+
+/* 흐름 버튼 */
+$("goDepart").onclick = ()=>{
+  try{
+    must(state.basic.client.trim(), "발주사 필수");
+    must(state.basic.carno.trim(), "차량번호 필수");
+    must(state.basic.driver.trim(), "배정 기사 이름 필수");
+    must(digitsOnly(state.basic.driverPhone).length >= 9, "배정 기사 전화번호 필수");
+    must(state.basic.from.trim(), "출발지 필수");
+    must(digitsOnly(state.basic.fromPhone).length >= 9, "출발지 전화번호 필수");
+    must(state.basic.to.trim(), "도착지 필수");
+    must(digitsOnly(state.basic.toPhone).length >= 9, "도착지 전화번호 필수");
+    show("depart");
+  }catch(e){}
+};
+
+$("goDepartPhotos").onclick = ()=>{
+  try{
+    must(state.depart.at, "출발시간 필수");
+    must(state.depart.odo.trim(), "출발 키로수 필수");
+    must(state.depart.arrivePlan, "도착예정시간 필수");
+    must(state.depart.keyCount !== "" && Number(state.depart.keyCount) >= 0, "차량 키 개수 필수");
+    must(state.depart.keyOk, "차량 키 수령 확인 체크 필수");
+    show("departPhotos");
+  }catch(e){}
+};
+
+$("goArrive").onclick = ()=>{
+  const miss = LABELS_12.filter((_,i)=>!state.departPhotos[i]);
+  if(miss.length){ alert("출발사진 미촬영: " + miss.join(", ")); return; }
+  show("arrive");
+};
+
+$("goArrivePhotos").onclick = ()=>{
+  try{
+    must(state.arrive.at, "도착시간 필수");
+    must(state.arrive.odo.trim(), "도착 키로수 필수");
+    show("arrivePhotos");
+  }catch(e){}
+};
+
+$("goReceipt").onclick = ()=>{
+  const miss = LABELS_12.filter((_,i)=>!state.arrivePhotos[i]);
+  if(miss.length){ alert("도착사진 미촬영: " + miss.join(", ")); return; }
+  show("receipt");
+};
+
+$("finishBtn").onclick = ()=>{
+  try{
+    must(state.receipt.name.trim(), "인수자 성명 필수");
+    must(digitsOnly(state.receipt.phone).length >= 9, "인수자 연락처 필수");
+    must(!!state.receipt.receiptImg, "인수증 사진 필수");
+
+    const txt =
+`[탁송 전자인수 완료]
+발주사: ${state.basic.client}
+차종: ${state.basic.model || "-"}
+차량번호: ${state.basic.carno}
+
+배정기사: ${state.basic.driver} / ${state.basic.driverPhone}
+출발지: ${state.basic.from} / ${state.basic.fromPhone}
+도착지: ${state.basic.to} / ${state.basic.toPhone}
+
+[출발]
+출발시간: ${state.depart.at}
+출발키로: ${state.depart.odo} km
+도착예정: ${state.depart.arrivePlan}
+연료(출발): ${state.depart.fuel}%
+차량키: ${state.depart.keyCount}개 (수령확인)
+출발메모: ${state.depart.memo || "-"}
+
+[도착]
+도착시간: ${state.arrive.at}
+도착키로: ${state.arrive.odo} km
+연료(도착): ${state.arrive.fuel}%
+도착메모: ${state.arrive.memo || "-"}
+
+[인수/주유]
+인수자: ${state.receipt.name} / ${state.receipt.phone}
+인수증: 첨부됨
+주유사진: ${state.receipt.fuelImg ? "첨부됨" : "없음"}
+최종메모: ${state.receipt.finalMemo || "-"}`;
+
+    $("summary").innerText = txt;
+    show("done");
+  }catch(e){}
+};
+
+/* 초기화 */
+function hardReset(){ localStorage.removeItem(KEY); location.reload(); }
+$("resetBtn").onclick = ()=>{ if(confirm("전체 초기화(저장내용 삭제) 할까요?")) hardReset(); };
+$("clearAllBtn").onclick = ()=>{ if(confirm("전체 삭제 후 새 작업 시작할까요?")) hardReset(); };
+
+/* 로드/초기 반영 */
+load();
+
+$("client").value = state.basic.client || "";
+$("model").value  = state.basic.model || "GENESIS 제네시스";
+$("carno").value  = state.basic.carno || "";
+$("driver").value = state.basic.driver || "";
+$("driverPhone").value = state.basic.driverPhone || "";
+$("mgr").value    = state.basic.mgr || "";
+$("from").value   = state.basic.from || "";
+$("fromPhone").value = state.basic.fromPhone || "";
+$("to").value     = state.basic.to || "";
+$("toPhone").value = state.basic.toPhone || "";
+
+$("departAt").value = state.depart.at || "";
+$("departOdo").value = state.depart.odo || "";
+$("arrivePlan").value = state.depart.arrivePlan || "";
+$("departMemo").value = state.depart.memo || "";
+$("fuelDepartRange").value = String(state.depart.fuel ?? 50);
+$("keyCount").value = state.depart.keyCount ?? "";
+$("keyOk").checked = !!state.depart.keyOk;
+
+$("arriveAt").value = state.arrive.at || "";
+$("arriveOdo").value = state.arrive.odo || "";
+$("arriveMemo").value = state.arrive.memo || "";
+$("fuelArriveRange").value = String(state.arrive.fuel ?? 50);
+
+$("receiverName").value = state.receipt.name || "";
+$("receiverPhone").value = state.receipt.phone || "";
+$("finalMemo").value = state.receipt.finalMemo || "";
+if(state.receipt.receiptImg) $("receiptPreview").innerHTML = `<img src="${state.receipt.receiptImg}">`;
+if(state.receipt.fuelImg) $("fuelPreview").innerHTML = `<img src="${state.receipt.fuelImg}">`;
+
+setFuel("depart", $("fuelDepartRange").value);
+setFuel("arrive", $("fuelArriveRange").value);
+
+updateTel();
+updateBanners();
+renderGrid("depart");
+renderGrid("arrive");
+
+// 시작
+show("basic");
+</script>
+</body>
+</html>
